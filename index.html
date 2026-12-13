@@ -92,18 +92,9 @@ body{
     box-shadow: var(--shadow);
     overflow:hidden;
     border-radius: 16px;
-    margin: 2rem auto;
+    margin: 0px auto;
   }
 
-/* Responsive */
-@media screen and (max-width: 794px) {
-    .a4-page{
-        width: 100%;
-        height: 100%;
-        margin: 0;
-        border-radius: 0;
-    }
-}
 
 /* ================= HAT ================= */
 .menu-control{
@@ -119,7 +110,7 @@ body{
 
 .header{
     padding:20px;
-    height:165px;
+    height:157px;
 }
 
 .header-top{
@@ -129,11 +120,11 @@ body{
     gap:20px;
 }
 
-.header-left{
-    width:160px;
+.header-left, .header-right{
+    width:152px;
 }
 
-.header-left img{
+.header-left img, .header-right img{
     width:100%;
     display:block;
 }
@@ -163,28 +154,9 @@ body{
     border-radius:40px;
     background-color: var(--primary);
     color: var(--surface);
-    font-size:36px;
+    font-size:28px;
     font-weight:900;
     text-transform:uppercase;
-}
-
-.header-right{
-    width: 160px;
-}
-
-.header-right img{
-    width:100%;
-    display:block;
-}
-
-/* responsive */
-@media screen and (max-width: 794px) {
-    .title{
-        font-size: 40px !important;
-    }
-    .shop-name{
-        font-size: 30px !important;
-    }
 }
 
 /* ================= TABLE COMMON ================= */
@@ -240,7 +212,36 @@ tbody td.dark:first-child{
 tbody td:not(:first-child){
     background-color: var(--surface) !important;
 }
+tbody td.bestseller {
+  position: relative;
+}
 
+tbody td.bestseller::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: calc(100% - 20px);
+
+  min-width: 16px;
+  height: 16px;
+
+  background-image: url("./bestseller.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: top left;
+
+  pointer-events: none;
+}
+tbody td.bestseller:hover::after{
+    content: "Best seller!";
+    text-overflow: clip;
+    font-size: 20px;
+    width: max-content;
+    line-height: 16px;
+    padding: 4px;
+    padding-left: 3ch;
+    background-color: var(--surface);
+}
 /* ================= BLACK WHITE ================= */
 
 .bw-wrapper{
@@ -310,7 +311,7 @@ tbody td:not(:first-child){
 
 .business-card-image{
     width:200px;
-    margin-top: -75px;
+    margin-top: -95px;
 }
 
 .business-card-image img{
@@ -378,7 +379,7 @@ tbody td:not(:first-child){
 .footer {
 position: relative;
 width: 100%;
-height: 10%;
+height: 90px;
 display: flex;
 flex-direction: column;
 }
@@ -436,11 +437,26 @@ animation: 20s waves linear infinite forwards;
     text-shadow:1px 1px 4px black;
 }
 .logo{
+    filter: drop-shadow(0 0 2px var(--surface))  brightness(100%);
+    background-color: #fff; /* original fill */
+    mix-blend-mode: source; /* forces white if background is white */
+}
+.smallogo {
     width: 24px;
+    height: 24px;
     margin-right: 10px;
-    -webkit-filter: drop-shadow(0 0 2px var(--surface));
+    background-color: var(--footer-text);
+    -webkit-mask-size: contain;
+    mask-size: contain;
     filter: drop-shadow(0 0 2px var(--surface));
-
+}
+.smallogo.zalo{
+    -webkit-mask-image: url('zalo.png');
+    mask-image: url('zalo.png');
+}
+.smallogo.gmail{
+    -webkit-mask-image: url('gmail.png');
+    mask-image: url('gmail.png');
 }
 
 .contact-detail{
@@ -457,6 +473,19 @@ animation: 20s waves linear infinite forwards;
 }
 .github-link:visited{
     text-decoration: none;
+}
+
+/* responsive */
+@media screen and (max-width: 810px) {
+    .a4-page{
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+    .header-left, .header-right{
+        display: none;
+    }
 }
 
 /* Print handler */
@@ -482,7 +511,6 @@ animation: 20s waves linear infinite forwards;
         animation: none !important;
     }
 }
-
 </style>
 
 </head>
@@ -532,7 +560,7 @@ animation: 20s waves linear infinite forwards;
             <table class="bw-table">
                 <thead>
                     <tr>
-                        <th>IN TRẮNG ĐEN</th>
+                        <th>IN TRẮNG ĐEN - PHOTOCOPY</th>
                         <th>A4</th>
                     </tr>
                 </thead>
@@ -540,7 +568,7 @@ animation: 20s waves linear infinite forwards;
                 <tbody>
                     <tr>
                         <td class="text-left">
-                            In tài liệu trắng đen – Photocopy
+                            Giấy mỏng 70g
                         </td>
                         <td>500đ</td>
                     </tr>
@@ -594,7 +622,7 @@ animation: 20s waves linear infinite forwards;
                 <tr>
                     <td data-description="GiayAnh120g_450.html">Giấy ảnh 120g bóng</td>
                     <td>5.000đ</td>
-                    <td>9.000đ</td>
+                    <td class="bestseller">9.000đ</td>
                     <td>18.000đ</td>
                 </tr>
 
@@ -606,10 +634,17 @@ animation: 20s waves linear infinite forwards;
                 </tr>
 
                 <tr>
-                    <td>[DV thêm] Ép plastic</td>
+                    <td data-description="Laminating_450.html">[DV thêm] Ép plastic</td>
                     <td>+3.000đ</td>
                     <td>+5.000đ</td>
                     <td>+8.000đ</td>
+                </tr>
+                
+                <tr>
+                    <td data-description="Hologram_450.html">[DV thêm] Cán màn hologram</td>
+                    <td>+3.000đ</td>
+                    <td>+5.000đ</td>
+                    <td>Không có</td>
                 </tr>
 
                 <tr>
@@ -618,6 +653,7 @@ animation: 20s waves linear infinite forwards;
                     <td>+4.000đ</td>
                     <td>+8.000đ</td>
                 </tr>
+
             </tbody>
 
         </table>
@@ -633,8 +669,9 @@ animation: 20s waves linear infinite forwards;
 
                 <thead>
                     <tr>
-                        <th>IN CARD</th>
-                        <th>55mm x 85mm</th>
+                        <th>IN CARD 6 x 9</th>
+                        <th>Thường</th>
+                        <th>Kodak</th>
                     </tr>
                 </thead>
 
@@ -642,16 +679,19 @@ animation: 20s waves linear infinite forwards;
                     <tr>
                         <td>Không ép</td>
                         <td>1.000đ</td>
+                        <td>3.000đ</td>
                     </tr>
 
                     <tr>
-                        <td>Có ép plastic</td>
-                        <td>2.500đ</td>
-                    </tr>
-
-                    <tr>
-                        <td>Hologram + plastic</td>
+                        <td data-description="Laminating_450.html">Có ép plastic</td>
+                        <td class="bestseller">2.500đ</td>
                         <td>5.000đ</td>
+                    </tr>
+
+                    <tr>
+                        <td data-description="Hologram_450.html">Hologram + plastic</td>
+                        <td>5.000đ</td>
+                        <td>10.000đ</td>
                     </tr>
                 </tbody>
 
@@ -688,31 +728,31 @@ animation: 20s waves linear infinite forwards;
         <div class="wave-animation">
             <div class="toes">
                 <div class="toe">
-                    <img style="width: 130px;" src="logo.png" alt="">
+                    <img style="width: 150px;" src="corner.png" alt="">
                 </div>
-                
                 <div class="toe">
                     <div class="toe-nail">
-                        <img class="logo" src="zalo.png" alt="">
+                         <div class="smallogo zalo"></div>
                         <a class="contact-detail"
-                          href="https://zalo.me/84939963285"
-                          target="_blank"
-                          rel="noopener">
+                            href="https://zalo.me/84939963285"
+                            target="_blank"
+                            rel="noopener">
                             0939.963.285
                         </a>
                     </div>
                     
                     <div class="toe-nail">
-                        <img class="logo" src="gmail.png" alt="">
+                         <div class="smallogo gmail"></div>
                         <a class="contact-detail" href="mailto:nguyenanvi122333@gmail.com?subject=From%20your%printing%20pricing">nguyenanvi122333@gmail.com</a>
                     </div>
                     <div class="toe-nail">
                         <a class="github-link" href="http://github.com/nguyenanvi">nguyenanvi</a>
                     </div>
                 </div>
+                
 
                 <div class="toe">
-                    <img style="width: 200px;" src="corner.png" alt="">
+                    <img style="width: 150px; box-shadow: 0 0 5px var(--shadow);" src="QR.png" alt="">
                 </div>
             </div>
         </div>
