@@ -20,6 +20,7 @@
 
 <title>Bảng Giá In Ảnh</title>
 
+<link rel="stylesheet" href="theme.css">
 <link rel="stylesheet" href="switch.css">
 <link rel="stylesheet" href="button.css">
 <script src="html2canvas.min.js"></script>
@@ -28,48 +29,21 @@
     font-family: "zzz";
     src: url(ZZZNeue-VariantA-0.003.otf);
 }
-:root {
-    --bw-table: #babcc0;
-    --color-table: #f6bdd5;
-    --card-table: #63d38e;
-    --id-photo: #fdff72;
-
-    --bg: #f8fafc;
-    --surface: #ffffff;
-    --surface-2: #f1f5f9;
-    --footer-text: #fff;
-
-    --text: #0f172a;
-    --text-secondary: #475569;
-
-    --primary: #2563eb;
-    --secondary: #ec4899;
-
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+@font-face {
+    font-family: "Segoe UI";
+    src: url(SegoeUI.ttf);
 }
-html[data-theme="dark"] {
-    --bg: #0f172a;
-    --surface: #1e293b;
-    --surface-2: #334155;
-    --footer-text: #fff;
-
-    --bw-table: #555658;
-    --color-table: #9f5171;
-    --card-table: #228548;
-    --id-photo: #5b5c0b;
-
-    --text: #f8fafc;
-    --text-secondary: #cbd5e1;
-
-    --primary: #9bc1ff;
-    --secondary: #f472b6;
-
-    --border: #475569;
-
-    --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+@font-face {
+    font-family: "Segoe UI Bold";
+    src: url(SegoeUIBold.ttf);
 }
+@font-face {
+    font-family: "Segoe UI Black";
+    src: url(SegoeUIBlack.ttf);
+}
+
 *{
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: 'Segoe UI';
     margin:0;
     padding:0;
     box-sizing:border-box;
@@ -136,7 +110,8 @@ body{
 .title{
     text-wrap-mode: nowrap;
     font-size:50px;
-    font-weight:900;
+    /* font-weight:900; */
+    font-family: 'Segoe UI Black';
     color: var(--text);
     line-height:1;
     text-transform:
@@ -154,7 +129,8 @@ body{
     background-color: var(--primary);
     color: var(--surface);
     font-size:28px;
-    font-weight:900;
+    /* font-weight:900; */
+    font-family: 'Segoe UI Black';
     text-transform:uppercase;
 }
 
@@ -188,21 +164,24 @@ td.text-left{
 }
 thead th{
     font-size:26px;
-    font-weight:700;
+    /* font-weight:700; */
+    font-family: 'Segoe UI Bold';
 }
 tbody td{
     font-size:24px;
     border-block: 1px solid;
 }
 tbody td:first-child{
-    font-weight:700;
+    /* font-weight:700; */
+    font-family: 'Segoe UI Bold';
      background-image: linear-gradient(
         rgba(255, 255, 255, 0.7), /* white overlay with 30% opacity */
         rgba(255, 255, 255, 0.7)
     );
 }
 tbody td.dark:first-child{
-    font-weight:700;
+    /* font-weight:700; */
+    font-family: 'Segoe UI Bold';
      background-image: linear-gradient(
         rgba(0, 0, 0, 0.7), /* white overlay with 30% opacity */
         rgba(0, 0, 0, 0.7)
@@ -283,7 +262,8 @@ tbody td.bestseller:hover::after{
 
 .color-table tbody td:first-child{
     text-align:left;
-    font-weight:700;
+    /* font-weight:700; */
+    font-family: 'Segoe UI Bold';
 }
 
 /* ================= CARD PRINT ================= */
@@ -340,13 +320,15 @@ tbody td.bestseller:hover::after{
 
 .id-banner-text h3{
     font-size:34px;
-    font-weight:900;
+    /* font-weight:900; */
+    font-family: 'Segoe UI Black';
     text-transform:uppercase;
 }
 
 .id-banner-text p{
     font-size:22px;
-    font-weight:700;
+    /* font-weight:700; */
+    font-family: 'Segoe UI Bold';
 }
 
 .id-photo-image{
@@ -532,7 +514,7 @@ animation: 20s waves linear infinite forwards;
 <div class="menu-control">
     <!-- theme switch -->
     <label class="switch">
-        <input id="chk-theme" type="checkbox" onchange="changeTheme()" checked>
+        <input id="chk-theme" type="checkbox" onclick="changeTheme()">
         <span class="slider"></span>
     </label>
     <!-- button save img -->
@@ -580,7 +562,7 @@ animation: 20s waves linear infinite forwards;
 
                 <tbody>
                     <tr>
-                        <td class="text-left">
+                        <td class="text-left" data-description="GiayMong70g_450.html">
                             Giấy mỏng 70g
                         </td>
                         <td>500đ</td>
@@ -683,8 +665,8 @@ animation: 20s waves linear infinite forwards;
                 <thead>
                     <tr>
                         <th>IN CARD 6 x 9</th>
-                        <th>Thường</th>
-                        <th>Kodak</th>
+                        <th data-description="GiayAnh120g_450.html">Ảnh bóng</th>
+                        <th data-description="GiayAnh240gKodak_450.html">Kodak</th>
                     </tr>
                 </thead>
 
@@ -797,6 +779,12 @@ previewFrame.loadIframe = function (htmldoc) {
     iframeDoc.write('');
     iframeDoc.close();
     if (htmldoc) {
+        this.onload = () => {
+            const iframeRoot = this.contentDocument.documentElement;
+            iframeRoot.dataset.theme =
+            document.documentElement.dataset.theme || 'light';
+        };
+
         this.src = htmldoc;
         this.style.width = `${htmldoc.split("_")[1].split(".")[0]}px`;
         this.style.height = "400px";
@@ -809,6 +797,19 @@ previewFrame.loadIframe = function (htmldoc) {
 }
 
 previewFrame.setPosition = function (x, y) {
+  const a4Page = document.querySelector('.a4-page');
+  if (!a4Page) return;
+
+  const pageWidth = a4Page.clientWidth;
+  const pageHeight = a4Page.clientHeight;
+
+  const frameWidth = this.offsetWidth;
+  const frameHeight = this.offsetHeight;
+
+  // Clamp position inside .a4-page
+  x = Math.max(0, Math.min(x, pageWidth - frameWidth));
+  y = Math.max(0, Math.min(y, pageHeight - frameHeight));
+
   this.style.left = `${x}px`;
   this.style.top = `${y}px`;
 }
@@ -822,6 +823,7 @@ let outA;
 
 document.addEventListener("mousemove", e => {
   const td = e.target.closest("td");
+  const th = e.target.closest("th");
   if(td){
     if ( 
       td.dataset.description 
@@ -831,8 +833,20 @@ document.addEventListener("mousemove", e => {
     ){
       clearTimeout(outA);
       outA = setTimeout(function(){
-        // console.log(`${previewFrame.src.split('/')[previewFrame.src.split('/').length-1]};;;${td.dataset.description}`)
         previewFrame.loadIframe(td.dataset.description)
+        previewFrame.setPosition(e.clientX, e.clientY);
+      }, 1000)
+    }
+  } else if(th) {
+    if ( 
+      th.dataset.description 
+      && (
+        previewFrame.src.split('/')[previewFrame.src.split('/').length-1] !== th.dataset.description
+      )
+    ){
+      clearTimeout(outA);
+      outA = setTimeout(function(){
+        previewFrame.loadIframe(th.dataset.description)
         previewFrame.setPosition(e.clientX, e.clientY);
       }, 1000)
     }
@@ -860,24 +874,43 @@ function saveImg()
     });
 }
 
-let changeTheme = function (){
+let changeTheme = function (key){
     const root = document.documentElement;
     const checkboxtheme = document.getElementById('chk-theme');
-    const isLight = (checkboxtheme.getAttribute('checked')) == 'checked';
-    console.log(isLight);
-    if (isLight) {
-        root.dataset.theme = 'light';
-        document.querySelectorAll('td:first-child').forEach((e)=>{
-            e.classList.remove('dark');
-        });
-        checkboxtheme.removeAttribute('checked');
-    } else {
-        root.dataset.theme = 'dark';
-        document.querySelectorAll('td:first-child').forEach((e)=>{
-            e.classList.add('dark');
-        });
-        checkboxtheme.setAttribute('checked','checked');
+    let isLight = true;
+    if(key){
+        isLight = (key == 'light');
+    } else{
+        console.log(checkboxtheme);
+        isLight = (checkboxtheme.checked);
     }
+    checkboxtheme.checked = isLight;
+    root.dataset.theme = isLight ? 'light' : 'dark';
+
+    document.querySelectorAll('td:first-child').forEach((e) => {
+        e.classList.toggle('dark', !isLight);
+    });
+
+    callIframeUseTheme(root.dataset.theme);
+}
+
+// Run once on startup
+if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+  changeTheme('dark');
+} else {
+    changeTheme('light');
+}
+const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+mediaQuery.addEventListener('change', (e) => {
+  changeTheme(e.matches ? 'dark' : 'light');
+});
+
+function callIframeUseTheme(theme) {
+    const iframe = document.getElementById('previewFrame');
+    if (!iframe?.contentDocument) return;
+
+    iframe.contentDocument.documentElement.dataset.theme = theme;
 }
 
 // event block //

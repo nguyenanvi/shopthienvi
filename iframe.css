@@ -5,8 +5,8 @@ body {
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 16px;
-    background: #fff;
-    color: #333;
+    background: var(--surface);
+    color: var(--text);
     line-height: 1.5;
     font-size: 18px;
 }
@@ -14,36 +14,55 @@ body {
 h2 {
     margin: 0 0 10px;
     font-size: 18px;
-    color: #0d47a1;
+    color: var(--primary);
 }
 
 .tag {
     display: inline-block;
-    background: #e3f2fd;
-    color: #1565c0;
+    background: var(--surface);
+    color: var(--primary);
     padding: 2px 8px;
     border-radius: 12px;
     font-size: 12px;
     margin-bottom: 10px;
 }
+html[data-theme="dark"] .tag {
+    filter: brightness(150%);
+}
+html[data-theme="light"] .tag {
+    filter: brightness(90%);
+}
 
+p{
+    text-align: justify;
+}
 ul {
     margin: 8px 0;
     padding-left: 18px;
     list-style: none;
 }
 .good{
-    color: green;
+    color: var(--card-table);
 }
 .bad{
-    color: red;
+    color: var(--color-table);
+}
+html[data-theme="dark"] .good, 
+html[data-theme="dark"] .bad{
+    filter: brightness(150%);
+}
+html[data-theme="light"] .good, 
+html[data-theme="light"] .bad{
+    filter: brightness(75%) saturate(150%);
 }
 .best {
     font-weight: bold;
 }
 .warn {
+    text-align: justify;
     margin-top: 10px;
     padding: 8px;
-    background: #fff3cd;
+    background: var(--id-photo);
+    color: var(--text);
     border-left: 4px solid #ffc107;
 }
