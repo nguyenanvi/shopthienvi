@@ -58,7 +58,7 @@ body{
 }
 
 .a4-page{
-    width: 794px;
+    width: var(--container-width);
     background: var(--bg);
     color: var(--text);
     border:3px solid var(--border);
@@ -71,10 +71,12 @@ body{
 
 /* ================= HAT ================= */
 .menu-control{
+    margin: 4px auto;
+    gap: 8px;
+    width: var(--container-width);
     height: 40px;
-    padding: 4px 0;
-    background-color: var(--surface-2);
-    width: 100%;
+    padding: 4px;
+    /* background-color: var(--surface-2); */
     display: flex;
     flex-direction: row-reverse;
 }
@@ -157,6 +159,7 @@ th,
 td{
     padding:6px 8px;
     text-align:center;
+    user-select: none;
 }
 
 td.text-left{
@@ -342,18 +345,6 @@ tbody td.bestseller:hover::after{
     width:100%;
 }
 
-
-/* iframe view product's description */
-#lens-preview{
-    position: absolute !important;
-    z-index: 999;
-    border-radius: 16px;
-    border: none;
-    box-shadow: 0 5px 5px var(--text);
-    overflow: hidden;
-    transition: left 0.15s ease-out, top 0.15s ease-out;
-}
-
 /* FOOTER */
 /* ================= FOOTER ================= */
 
@@ -369,24 +360,50 @@ position: relative;
 width: 100%;
 height: 100%;
 }
-.footer:before,
+/* .footer:before, */
 .wave-animation {
-background-color: transparent;
-background-image: 
-    url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='198'%3e%3cdefs%3e%3clinearGradient id='a' x1='50%25' x2='50%25' y1='-10.959%25' y2='100%25'%3e%3cstop stop-color='%23006dfc' stop-opacity='.25' offset='0%25'/%3e%3cstop stop-color='%23006dfc' offset='100%25'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath fill='url(%23a)' fill-rule='evenodd' d='M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z'/%3e%3c/svg%3e"),
-    url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='198'%3e%3cdefs%3e%3clinearGradient id='a' x1='50%25' x2='50%25' y1='-10.959%25' y2='100%25'%3e%3cstop stop-color='%23006dfc' stop-opacity='.25' offset='0%25'/%3e%3cstop stop-color='%23006dfc' offset='100%25'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath fill='url(%23a)' fill-rule='evenodd' d='M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z'/%3e%3c/svg%3e"),
-    url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='198'%3e%3cdefs%3e%3clinearGradient id='a' x1='50%25' x2='50%25' y1='-10.959%25' y2='100%25'%3e%3cstop stop-color='%23006dfc' stop-opacity='.25' offset='0%25'/%3e%3cstop stop-color='%23006dfc' offset='100%25'/%3e%3c/linearGradient%3e%3c/defs%3e%3cpath fill='url(%23a)' fill-rule='evenodd' d='M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z'/%3e%3c/svg%3e");
-background-repeat: repeat-x;
-background-size: 100% 100%;
-background-position: 0 130%, -50px 130%, 500px 130%;
+    position: absolute;
+--gradient-start: #d66dff;
+  --gradient-end: #006dfc;
 
-animation: 20s waves linear infinite forwards;
+  background-color: transparent;
+  background-image: linear-gradient(
+    to bottom,
+    var(--gradient-start),
+    var(--gradient-end)
+  );
+
+  --wave-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1600' height='198'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='50%25' x2='50%25' y1='-10.959%25' y2='100%25'%3E%3Cstop stop-color='white' stop-opacity='.25' offset='0%25'/%3E%3Cstop stop-color='white' offset='100%25'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23a)' fill-rule='evenodd' d='M.005 121C311 121 409.898-.25 811 0c400 0 500 121 789 121v77H0s.005-48 .005-77z'/%3E%3C/svg%3E");
+
+  mask-image:
+    var(--wave-svg),
+    var(--wave-svg),
+    var(--wave-svg);
+
+  mask-repeat: repeat-x;
+  mask-size: 100% 100%;
+  mask-position:
+    0 130%,
+    -50px 130%,
+    500px 130%;
+
+  animation: 20s waves linear infinite forwards;
 }
 
 @keyframes waves {
-    to {
-        background-position: 1600px 130%, 3150px 130%, 5300px 130%;
-    }
+  from {
+    mask-position:
+      0 130%,
+      -50px 130%,
+      500px 130%;
+  }
+
+  to {
+    mask-position:
+      1600px 130%,
+      1550px 130%,
+      2100px 130%;
+  }
 }
 
 .toes{
@@ -460,9 +477,10 @@ animation: 20s waves linear infinite forwards;
 .femme-slide{
     width: inherit;
     position: absolute;
-    bottom:0;
+    bottom:-1px;
 }
 .femme{
+    filter: contrast(150%);
     width: 150px;
     max-height:inherit;
     position: absolute;
@@ -480,6 +498,15 @@ animation: 20s waves linear infinite forwards;
     }
     .header-left, .header-right{
         display: none;
+    }
+    .menu-control{
+        position: sticky;
+        top: 4px;
+        width: 100%;
+        display: flex;
+        &>*{
+            font-size: x-small;
+        }
     }
 }
 
@@ -520,6 +547,7 @@ animation: 20s waves linear infinite forwards;
     <!-- button save img -->
     <!-- HTML !-->
     <button class="button" role="button" onclick="saveImg()">Save as image</button>
+    <button class="button femmeBtn" role="button" onclick="btnClickFemme(this)">Femme Slide</button>
 </div>
 <div id="content" class="a4-page">
     <!-- HEADER -->
@@ -562,7 +590,7 @@ animation: 20s waves linear infinite forwards;
 
                 <tbody>
                     <tr>
-                        <td class="text-left" data-description="GiayMong70g_450.html">
+                        <td class="text-left has-detail" data-description="GiayMong70g_450.html">
                             Giấy mỏng 70g
                         </td>
                         <td>500đ</td>
@@ -594,49 +622,49 @@ animation: 20s waves linear infinite forwards;
 
             <tbody>
                 <tr>
-                    <td data-description="GiayMong70g_450.html">Giấy mỏng 70g (in tài liệu)</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="GiayMong70g_450.html">Giấy mỏng 70g (in tài liệu)</td>
                     <td>500đ</td>
                     <td>1.000đ</td>
                     <td>Không có</td>
                 </tr>
 
                 <tr>
-                    <td data-description="GiayDay160g_450.html">Giấy dày 160g (vẽ tranh)</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="GiayDay160g_450.html">Giấy dày 160g (vẽ tranh)</td>
                     <td>1.000đ</td>
                     <td>3.000đ</td>
                     <td>5.000đ</td>
                 </tr>
 
                 <tr>
-                    <td data-description="GiayDecal100g_450.html">Giấy decal 100g (in ảnh)</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="GiayDecal100g_450.html">Giấy decal 100g (in ảnh)</td>
                     <td>3.000đ</td>
                     <td>6.000đ</td>
                     <td>12.000đ</td>
                 </tr>
 
                 <tr>
-                    <td data-description="GiayAnh120g_450.html">Giấy ảnh 120g bóng</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="GiayAnh120g_450.html">Giấy ảnh 120g bóng</td>
                     <td>5.000đ</td>
                     <td class="bestseller">9.000đ</td>
                     <td>18.000đ</td>
                 </tr>
 
                 <tr>
-                    <td data-description="GiayAnh240gKodak_450.html">Giấy ảnh 240g bóng Kodak</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="GiayAnh240gKodak_450.html">Giấy ảnh 240g bóng Kodak</td>
                     <td>13.000đ</td>
                     <td>25.000đ</td>
                     <td>Không có</td>
                 </tr>
 
                 <tr>
-                    <td data-description="Laminating_450.html">[DV thêm] Ép plastic</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="Laminating_450.html">[DV thêm] Ép plastic</td>
                     <td>+3.000đ</td>
                     <td>+5.000đ</td>
                     <td>+8.000đ</td>
                 </tr>
                 
                 <tr>
-                    <td data-description="Hologram_450.html">[DV thêm] Cán màn hologram</td>
+                    <td onclick="moreDetail(this)" class="has-detail" data-description="Hologram_450.html">[DV thêm] Cán màn hologram</td>
                     <td>+3.000đ</td>
                     <td>+5.000đ</td>
                     <td>Không có</td>
@@ -665,8 +693,8 @@ animation: 20s waves linear infinite forwards;
                 <thead>
                     <tr>
                         <th>IN CARD 6 x 9</th>
-                        <th data-description="GiayAnh120g_450.html">Ảnh bóng</th>
-                        <th data-description="GiayAnh240gKodak_450.html">Kodak</th>
+                        <th onclick="moreDetail(this)" class="has-detail" data-description="GiayAnh120g_450.html">Ảnh bóng</th>
+                        <th onclick="moreDetail(this)" class="has-detail" data-description="GiayAnh240gKodak_450.html">Kodak</th>
                     </tr>
                 </thead>
 
@@ -678,13 +706,13 @@ animation: 20s waves linear infinite forwards;
                     </tr>
 
                     <tr>
-                        <td data-description="Laminating_450.html">Có ép plastic</td>
+                        <td onclick="moreDetail(this)" class="has-detail" data-description="Laminating_450.html">Có ép plastic</td>
                         <td class="bestseller">2.500đ</td>
                         <td>5.000đ</td>
                     </tr>
 
                     <tr>
-                        <td data-description="Hologram_450.html">Hologram + plastic</td>
+                        <td onclick="moreDetail(this)" class="has-detail" data-description="Hologram_450.html">Hologram + plastic</td>
                         <td>5.000đ</td>
                         <td>10.000đ</td>
                     </tr>
@@ -720,8 +748,8 @@ animation: 20s waves linear infinite forwards;
 
     <!-- FOOTER -->
     <footer class="footer">
-        <div class="wave-animation">
-            <div class="femme-slide">
+        <div class="wave-animation"></div>
+        <div class="femme-slide">
                 <img class="femme" src="femme.png" alt="">
             </div>
             <div class="toes">
@@ -753,114 +781,101 @@ animation: 20s waves linear infinite forwards;
                     <img style="width: 150px; box-shadow: 0 0 5px var(--shadow);" src="QR.png" alt="">
                 </div>
             </div>
-
-        </div>
     </footer>
-    <iframe src="" frameborder="0" id="lens-preview" style="display: none;"></iframe>
 
 </div>
 
 </body>
 <script>
-const previewFrame = document.getElementById("lens-preview");
+function closeDetailRow() {
+    document.querySelectorAll('.detail-row').forEach(row => {
+        const iframe = row.querySelector('iframe');
 
-previewFrame.show = function(){
-    this.style.display = 'block';
+        if (!iframe) {
+            row.remove();
+            return;
+        }
+
+        iframe.style.transition = 'height 0.5s ease';
+        iframe.style.height = '0px';
+
+        iframe.addEventListener('transitionend', event => {
+            if (event.propertyName === 'height') {
+                row.remove();
+            }
+        }, { once: true });
+
+        // Remove immediately if already collapsed
+        if (iframe.getBoundingClientRect().height === 0) {
+            row.remove();
+        }
+    });
 }
 
-previewFrame.hide = function(){
-    this.style.display = 'none';
-}
+var showing = "";
 
-previewFrame.loadIframe = function (htmldoc) {
-    this.removeAttribute("src");
-    const iframeDoc = this.contentDocument || this.contentWindow.document;
-    iframeDoc.open();
-    iframeDoc.write('');
-    iframeDoc.close();
-    if (htmldoc) {
-        this.onload = () => {
-            const iframeRoot = this.contentDocument.documentElement;
-            iframeRoot.dataset.theme =
+function moreDetail(e) {
+    const description = e.getAttribute('data-description');
+    const currentTr = e.closest('tr');
+    
+    // Toggle: close if already open
+    const nextTr = currentTr.nextElementSibling;
+    if (nextTr?.classList.contains('detail-row')) {
+        closeDetailRow();
+        if( (e.tagName == 'TD')
+            ||
+            ((e.tagName == 'TH') && (showing == description))
+        ){
+            showing = "";
+            return
+        }
+    }
+    
+    closeDetailRow();
+
+    if (!description) return;
+
+    // Create iframe
+    const newiframe = document.createElement('iframe');
+    const newTr = document.createElement('tr');
+    const newTd = document.createElement('td');
+
+    newTr.classList.add('detail-row');
+
+    newTd.colSpan = 4;
+    newTd.style.padding = '0';
+
+    newiframe.style.width = '100%';
+    newiframe.style.height = '0px';
+    newiframe.style.border = 'none';
+    newiframe.style.display = 'block';
+    newiframe.style.transition = 'height 0.5s ease';
+
+    newTd.appendChild(newiframe);
+    newTr.appendChild(newTd);
+    currentTr.after(newTr);
+
+    newiframe.addEventListener('load', () => {
+        const iframeDoc = newiframe.contentDocument;
+        if (!iframeDoc) return;
+
+        // Sync theme
+        iframeDoc.documentElement.dataset.theme =
             document.documentElement.dataset.theme || 'light';
-        };
 
-        this.src = htmldoc;
-        this.style.width = `${htmldoc.split("_")[1].split(".")[0]}px`;
-        this.style.height = "400px";
-        this.show();
-        // console.log(`Loaded iframe: ${this.src} !== ${htmldoc}`);
-    } else {
-        this.hide();
-        // console.log(`Cleared iframe.`);
-    }
+        // Calculate content height
+        const height = iframeDoc.documentElement.scrollHeight;
+
+        // Animate expansion
+        requestAnimationFrame(() => {
+            newiframe.style.height = height + 'px';
+        });
+    });
+
+    newiframe.src = description;
+    showing = description;
 }
 
-previewFrame.setPosition = function (x, y) {
-  const a4Page = document.querySelector('.a4-page');
-  if (!a4Page) return;
-
-  const pageWidth = a4Page.clientWidth;
-  const pageHeight = a4Page.clientHeight;
-
-  const frameWidth = this.offsetWidth;
-  const frameHeight = this.offsetHeight;
-
-  // Clamp position inside .a4-page
-  x = Math.max(0, Math.min(x, pageWidth - frameWidth));
-  y = Math.max(0, Math.min(y, pageHeight - frameHeight));
-
-  this.style.left = `${x}px`;
-  this.style.top = `${y}px`;
-}
-
-let mx = 0;
-let my = 0;
-
-
-let descriptionCheck = false;
-let outA;
-
-document.addEventListener("mousemove", e => {
-  const td = e.target.closest("td");
-  const th = e.target.closest("th");
-  if(td){
-    if ( 
-      td.dataset.description 
-      && (
-        previewFrame.src.split('/')[previewFrame.src.split('/').length-1] !== td.dataset.description
-      )
-    ){
-      clearTimeout(outA);
-      outA = setTimeout(function(){
-        previewFrame.loadIframe(td.dataset.description)
-        previewFrame.setPosition(e.clientX, e.clientY);
-      }, 1000)
-    }
-  } else if(th) {
-    if ( 
-      th.dataset.description 
-      && (
-        previewFrame.src.split('/')[previewFrame.src.split('/').length-1] !== th.dataset.description
-      )
-    ){
-      clearTimeout(outA);
-      outA = setTimeout(function(){
-        previewFrame.loadIframe(th.dataset.description)
-        previewFrame.setPosition(e.clientX, e.clientY);
-      }, 1000)
-    }
-  } else {
-    clearTimeout(outA);    
-    previewFrame.loadIframe();
-  }
-});
-
-
-function resizeIframe(iframe) {
-    iframe.style.height = iframe.contentWindow.document.body.scrollHeight + 'px';
-    iframe.style.width = iframe.contentWindow.document.body.scrollWidth + 'px';
-}
 function saveImg()
 {
     previewFrame.loadIframe();
@@ -875,23 +890,16 @@ function saveImg()
 }
 
 let changeTheme = function (key){
+    closeDetailRow();
     const root = document.documentElement;
     const checkboxtheme = document.getElementById('chk-theme');
-    let isLight = true;
-    if(key){
-        isLight = (key == 'light');
-    } else{
-        console.log(checkboxtheme);
-        isLight = (checkboxtheme.checked);
-    }
+    let isLight = (key!=null)?(key=='light'):checkboxtheme.checked;
     checkboxtheme.checked = isLight;
     root.dataset.theme = isLight ? 'light' : 'dark';
 
     document.querySelectorAll('td:first-child').forEach((e) => {
         e.classList.toggle('dark', !isLight);
     });
-
-    callIframeUseTheme(root.dataset.theme);
 }
 
 // Run once on startup
@@ -906,24 +914,24 @@ mediaQuery.addEventListener('change', (e) => {
   changeTheme(e.matches ? 'dark' : 'light');
 });
 
-function callIframeUseTheme(theme) {
-    const iframe = document.getElementById('previewFrame');
-    if (!iframe?.contentDocument) return;
-
-    iframe.contentDocument.documentElement.dataset.theme = theme;
-}
-
 // event block //
+var femming = false;
 const femme = document.querySelector(".femme");
 
 function doFemmeSlide() {
+    if (femming) return;
+    var btns = document.querySelectorAll('.femmeBtn');
+    btns.forEach(function(btn){
+        btn.disabled = true;
+        femming = true;
+    });
     if (!femme) return;
+
 
     let i = 0;
 
     function slide() {
         femme.style.right = `calc(${i}% - ${150 * ((100-i)/100)}px)`;
-        console.log(`calc(${i}% - ${150 * ((100-i)/100)}px)`);
         const x = Math.floor(Math.random() * 3) - 1;
         const y = Math.floor(Math.random() * 3) - 1;
 
@@ -933,24 +941,32 @@ function doFemmeSlide() {
             i+=0.2;
             requestAnimationFrame(slide);
             
-        }
+        } else {
+            btns.forEach(function(btn){
+            btn.disabled = false;
+            femming = false;
+        }); 
+        
     }
+    }
+
     slide();
 }
 
+function btnClickFemme(e){
+    let footer = document.querySelector('.footer');
+    footer.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+    });
+    doFemmeSlide();
+}
+
+// start one in 3s
+setTimeout(doFemmeSlide, 3000);
+
 // Run every 5 minutes
-setInterval(doFemmeSlide, 3  * 60 * 1000);
+setInterval(doFemmeSlide, 1  * 60 * 1000);
 
-// Random shake by 1px in all directions
-// setInterval(() => {
-//     if (!femme) return;
-
-//     const x = Math.floor(Math.random() * 3) - 1;
-//     const y = Math.floor(Math.random() * 3) - 1;
-
-//     femme.style.transform = `translate(${x}px, ${y}px)`;
-// }, 50);
-
-// end event block
 </script>
 </html>

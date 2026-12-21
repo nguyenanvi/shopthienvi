@@ -1,4 +1,5 @@
 :root {
+    --container-width: 794px;
     --bg: #f8fafc;
     --surface: #ffffff;
     --surface-2: #f1f5f9;
@@ -12,7 +13,7 @@
     --text: #0f172a;
     --text-secondary: #475569;
 
-    --primary: #2563eb;
+    --primary: #b325eb;
     --secondary: #ec4899;
 
     --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
@@ -31,7 +32,7 @@ html[data-theme="dark"] {
     --text: #f8fafc;
     --text-secondary: #cbd5e1;
 
-    --primary: #9bc1ff;
+    --primary: #d66dff;
     --secondary: #f472b6;
 
     --border: #475569;

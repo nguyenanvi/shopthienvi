@@ -1,5 +1,5 @@
 /* CSS */
-.button {
+.button, .button:visited, .button:disabled:active {
   align-items: center;
   background-color: var(--primary);
   color: var(--surface);
@@ -23,19 +23,26 @@
   user-select: none;
   -webkit-user-select: none;
   vertical-align: middle;
+  transition: background-color .3s;
+  transition: transform .1s;
 }
 
-.button:hover,
-.button:focus { 
-  filter: brightness(50%);
+.button:hover { 
+  transform: scale(1.25);
+  filter: brightness(150%);
+  z-index: 9;
 }
 
-.button:active {
-  filter: brightness(30%);
+.button:active{
+  background-color: var(--surface);
+  color: var(--primary);
+  transform: scale(1);
 }
 
 .button:disabled { 
   cursor: not-allowed;
-  background: rgba(0, 0, 0, .08);
-  color: rgba(0, 0, 0, .3);
+  filter: contrast(50%);
+}
+.button:disabled:hover{
+  transform: scale(1);
 }
