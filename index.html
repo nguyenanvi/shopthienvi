@@ -388,6 +388,7 @@ height: 100%;
     500px 130%;
 
   animation: 20s waves linear infinite forwards;
+  z-index: 7;
 }
 
 @keyframes waves {
@@ -414,6 +415,7 @@ height: 100%;
     align-items:flex-end;
     width: inherit;
     padding: 10px;
+    z-index: 9;
     
 }
 .toe{
@@ -478,6 +480,7 @@ height: 100%;
     width: inherit;
     position: absolute;
     bottom:-1px;
+    z-index: 8;
 }
 .femme{
     filter: contrast(150%);
@@ -590,7 +593,7 @@ height: 100%;
 
                 <tbody>
                     <tr>
-                        <td class="text-left has-detail" data-description="GiayMong70g_450.html">
+                        <td onclick="moreDetail(this)" class="text-left has-detail" data-description="GiayMong70g_450.html">
                             Giấy mỏng 70g
                         </td>
                         <td>500đ</td>
@@ -878,7 +881,12 @@ function moreDetail(e) {
 
 function saveImg()
 {
-    previewFrame.loadIframe();
+    let waveAnimation = document.querySelector('.wave-animation');
+    let smallogos = document.querySelectorAll('.smallogo');
+    waveAnimation.style.display = 'none';
+    smallogos.forEach((a)=>{
+        a.style.display = 'none';
+    })
     let id = 'content';
     var c = document.getElementById(id);
     html2canvas(c).then(canvas => {
@@ -887,6 +895,10 @@ function saveImg()
         link.href = canvas.toDataURL("image/png");
         link.click();
     });
+    waveAnimation.style.display = 'unset';
+    smallogos.forEach((a)=>{
+        a.style.display = 'unset';
+    })
 }
 
 let changeTheme = function (key){
